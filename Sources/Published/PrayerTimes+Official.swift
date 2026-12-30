@@ -80,7 +80,7 @@ extension PrayerTimes {
     }
 
     static func hanafiShiftMinutes(_ row: OfficialRow, userShadow: Int, hourAngleCorrection: HourAngleCorrection) -> Minute? {
-        let solar = SolarDay(date: row.date, coordinates: row.locality.referencePoint, hourAngleCorrection: hourAngleCorrection)
+        let solar = SolarDay(date: row.date, coordinates: row.locality.referencePoint, hourAngleCorrection: hourAngleCorrection, civilOffset: nil)
         guard let user = solar.afternoonHours(shadowLength: Double(userShadow)),
             let published = solar.afternoonHours(shadowLength: Double(row.asrShadow)) else {
             return nil

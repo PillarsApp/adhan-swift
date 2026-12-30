@@ -143,10 +143,13 @@ struct Astronomical {
     }
 
     static func approximateTransit(longitude L: Angle, siderealTime Θ0: Angle, rightAscension α2: Angle,
-                                   correction: HourAngleCorrection = .iterative) -> Double {
+                                   correction: HourAngleCorrection = .iterative, civilOffset: TimeInterval? = nil) -> Double {
         /* Equation from page Astronomical Algorithms 102 */
         let Lw = L * -1
         let m0 = ((α2 + Lw - Θ0) / 360).degrees.normalizedToScale(1)
+        if let noon = civilNoon(civilOffset: civilOffset, longitude: L) {
+            return m0 + (noon - m0).rounded()
+        }
         guard correction.anchorsTransitToLongitude else {
             return m0
         }
@@ -162,6 +165,24 @@ struct Astronomical {
         } else {
             return m0
         }
+    }
+
+    /* Local noon as a fraction of the UTC day of the same date, or nil when
+     the offset is unset, is a day or more, or differs from the longitude's
+     mean solar time by more than 4 hours, measured around the clock. */
+    static func civilNoon(civilOffset: TimeInterval?, longitude L: Angle) -> Double? {
+        let secondsPerDay = 86400.0
+        let secondsPerDegree = 240.0
+        let maximumClockDifference = 4 * 3600.0
+        guard let civilOffset, abs(civilOffset) < secondsPerDay else {
+            return nil
+        }
+        let difference = L.degrees * secondsPerDegree - civilOffset
+        let aroundTheClock = difference - secondsPerDay * (difference / secondsPerDay).rounded()
+        guard abs(aroundTheClock) <= maximumClockDifference else {
+            return nil
+        }
+        return 0.5 - civilOffset / secondsPerDay
     }
 
     /* The time at which the sun is at its highest point in the sky (in universal time) */

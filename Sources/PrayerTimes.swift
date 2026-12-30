@@ -264,10 +264,11 @@ public struct PrayerTimes {
         let tomorrow = cal.dateComponents([.year, .month, .day], from: tomorrowDate)
 
         let hourAngleCorrection = calculationParameters.hourAngleCorrection
+        let civilOffset = calculationParameters.civilOffset
         let rule = RoundingRule(calculationParameters.rounding)
 
-        guard let solarTime = SolarTime(date: date, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection, precision: rule.precision),
-            let tomorrowSolarTime = SolarTime(date: tomorrow, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection, precision: rule.precision),
+        guard let solarTime = SolarTime(date: date, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection, precision: rule.precision, civilOffset: civilOffset),
+            let tomorrowSolarTime = SolarTime(date: tomorrow, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection, precision: rule.precision, civilOffset: civilOffset),
             let sunriseDate = cal.date(from: solarTime.sunrise),
             let sunsetDate = cal.date(from: solarTime.sunset),
             let tomorrowSunrise = cal.date(from: tomorrowSolarTime.sunrise) else {

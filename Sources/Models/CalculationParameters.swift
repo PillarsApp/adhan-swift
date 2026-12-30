@@ -45,6 +45,20 @@ public struct CalculationParameters: Codable, Equatable {
     /// The code of the official Malaysian zone to read, such as WLY01, when the
     /// method is `malaysiaOfficial`. Nil resolves the zone from the coordinates.
     public var malaysiaZone: String? = nil
+
+    /// The UTC offset of the local clock, in seconds, at noon of the requested
+    /// date.
+    ///
+    /// When set, the times are those of the solar day whose noon is nearest
+    /// local noon of the requested date. Set it near the International Date
+    /// Line, where the longitude alone can give the times of the date before
+    /// or after. It chooses the day only: the times are still UTC instants.
+    ///
+    /// It has no effect when it differs from the longitude's mean solar time by
+    /// more than 4 hours, measured around the clock, or when it is a day or
+    /// more, and never on published times. Nil, the default, chooses the day
+    /// from the longitude.
+    public var civilOffset: TimeInterval? = nil
     var methodAdjustments: PrayerAdjustments = PrayerAdjustments()
 
     init(fajrAngle: Double, ishaAngle: Double) {
@@ -91,6 +105,7 @@ public struct CalculationParameters: Codable, Equatable {
         rounding = try container.decode(Rounding.self, forKey: .rounding)
         shafaq = try container.decode(Shafaq.self, forKey: .shafaq)
         malaysiaZone = try container.decodeIfPresent(String.self, forKey: .malaysiaZone)
+        civilOffset = try container.decodeIfPresent(TimeInterval.self, forKey: .civilOffset)
         methodAdjustments = try container.decode(PrayerAdjustments.self, forKey: .methodAdjustments)
     }
 

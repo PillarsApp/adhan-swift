@@ -78,7 +78,10 @@ final class HanafiParityTests: XCTestCase {
             var parameters = CalculationMethod.ummAlQura.params
             parameters.madhab = .hanafi
             parameters.hourAngleCorrection = correction
-            XCTAssertEqual(try XCTUnwrap(PrayerTimes(official: row, parameters: parameters)).asr, PublishedVectors.instant(asr), "\(correction)")
+            for civilOffset in [nil, 49500] as [TimeInterval?] {
+                parameters.civilOffset = civilOffset
+                XCTAssertEqual(try XCTUnwrap(PrayerTimes(official: row, parameters: parameters)).asr, PublishedVectors.instant(asr), "\(correction)")
+            }
         }
     }
 }
