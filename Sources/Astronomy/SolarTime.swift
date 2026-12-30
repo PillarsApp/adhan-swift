@@ -35,7 +35,7 @@ struct SolarDay {
     let hourAngleCorrection: HourAngleCorrection
     let transitHours: Double
 
-    init(date: DateComponents, coordinates: Coordinates, hourAngleCorrection: HourAngleCorrection) {
+    init(date: DateComponents, coordinates: Coordinates, hourAngleCorrection: HourAngleCorrection, civilOffset: TimeInterval?) {
         var date = date
         date.hour = 0
         date.minute = 0
@@ -45,7 +45,7 @@ struct SolarDay {
         let solar = SolarCoordinates(julianDay: julianDay)
         let nextSolar = SolarCoordinates(julianDay: julianDay + 1)
         let m0 = Astronomical.approximateTransit(longitude: coordinates.longitudeAngle, siderealTime: solar.apparentSiderealTime, rightAscension: solar.rightAscension,
-                                                 correction: hourAngleCorrection)
+                                                 correction: hourAngleCorrection, civilOffset: civilOffset)
 
         self.date = date
         self.observer = coordinates
@@ -106,8 +106,9 @@ struct SolarTime {
     let sunset: DateComponents
     private let precision: TimePrecision
 
-    init?(date: DateComponents, coordinates: Coordinates, hourAngleCorrection: HourAngleCorrection = .iterative, precision: TimePrecision = .wholeSeconds) {
-        let day = SolarDay(date: date, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection)
+    init?(date: DateComponents, coordinates: Coordinates, hourAngleCorrection: HourAngleCorrection = .iterative, precision: TimePrecision = .wholeSeconds,
+          civilOffset: TimeInterval? = nil) {
+        let day = SolarDay(date: date, coordinates: coordinates, hourAngleCorrection: hourAngleCorrection, civilOffset: civilOffset)
         let solarAltitude = Angle(-50.0 / 60.0)
         let sunriseTime = day.hoursForSolarAngle(solarAltitude, afterTransit: false)
         let sunsetTime = day.hoursForSolarAngle(solarAltitude, afterTransit: true)

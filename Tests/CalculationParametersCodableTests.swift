@@ -63,6 +63,25 @@ class CalculationParametersCodableTests: XCTestCase {
         XCTAssertNil(plain["malaysiaZone"])
     }
 
+    func testDecodesJSONWrittenBeforeCivilOffsetExisted() throws {
+        let params = try decode(muslimWorldLeagueJSONWrittenBy140)
+        XCTAssertEqual(params, CalculationMethod.muslimWorldLeague.params)
+        XCTAssertNil(params.civilOffset)
+    }
+
+    func testCivilOffsetRoundTripsAndIsOmittedWhenNil() throws {
+        var params = CalculationMethod.muslimWorldLeague.params
+        params.civilOffset = 49500
+        XCTAssertNotEqual(params, CalculationMethod.muslimWorldLeague.params)
+        let data = try JSONEncoder().encode(params)
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(object["civilOffset"] as? Double, 49500)
+        XCTAssertEqual(try JSONDecoder().decode(CalculationParameters.self, from: data), params)
+        let withoutOffset = try JSONEncoder().encode(CalculationMethod.muslimWorldLeague.params)
+        let plain = try XCTUnwrap(JSONSerialization.jsonObject(with: withoutOffset) as? [String: Any])
+        XCTAssertNil(plain["civilOffset"])
+    }
+
     func testEncodingWritesBothKeysAndRoundTrips() throws {
         var params = CalculationMethod.muslimWorldLeague.params
         params.polarCircleResolution = .unresolved

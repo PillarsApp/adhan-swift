@@ -28,6 +28,7 @@ params.adjustments.fajr = 2
 | polarCircleResolution | Which setting from the PolarCircleResolution enum to use for resolving prayer times inside the polar circles. Default value is `aqrabBalad`. |
 | hourAngleCorrection | Which setting from the HourAngleCorrection enum to use when correcting the time the sun reaches each prayer's angle. Default value is `iterative`. |
 | malaysiaZone | The code of the official Malaysian zone to read, such as `WLY01`, when the method is `malaysiaOfficial`. Default value is nil, which resolves the zone from the coordinates. |
+| civilOffset | The UTC offset of the local clock, in seconds, at noon of the requested date. Set it near the International Date Line, where the longitude alone can give the times of the date before or after. It has no effect when it differs from the longitude's mean solar time by more than 3 hours, when it is a day or more, or on published times. Default value is nil, which chooses the day from the longitude. |
 
 ## CalculationMethod
 
