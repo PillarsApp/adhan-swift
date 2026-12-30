@@ -2,7 +2,7 @@
 
 ## 2.5.0
 
-- Add `CalculationParameters.civilOffset`, the UTC offset of the local clock at noon of the requested date. When set, the times are those of the solar day whose noon is nearest that local noon, so a place whose clock is on the other side of the International Date Line from its longitude gets the requested local date, under both `hourAngleCorrection` values, and no date is skipped or repeated. It has no effect more than 3 hours from the longitude's mean solar time, at a day or more, or on published times. Nil, the default, keeps every result, and JSON written without the key still decodes. It gives the same times as `civilOffset` in adhan-dart 3.2.0. `Tests/Resources/civil_offset/vectors.json`, shared with that library, checks it against the NOAA solar equations.
+- Add `CalculationParameters.civilOffset`, the UTC offset of the local clock at noon of the requested date. When set, the times are those of the solar day whose noon is nearest that local noon, so a place whose clock is on the other side of the International Date Line from its longitude gets the requested local date, under both `hourAngleCorrection` values, and no date is skipped or repeated. It has no effect more than 4 hours from the longitude's mean solar time, at a day or more, or on published times. Nil, the default, keeps every result, and JSON written without the key still decodes. It gives the same times as `civilOffset` in adhan-dart 3.2.0. `Tests/Resources/civil_offset/vectors.json`, shared with that library, checks it against the NOAA solar equations.
 
 ## 2.4.0
 

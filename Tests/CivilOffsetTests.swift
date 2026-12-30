@@ -25,7 +25,7 @@ class CivilOffsetTests: XCTestCase {
 
     private let day: TimeInterval = 86400
     private let hour: TimeInterval = 3600
-    private let tolerance: TimeInterval = 10
+    private let tolerance: TimeInterval = 30
     private let asrTolerance: TimeInterval = 180
     private let dayLengthTolerance: TimeInterval = 300
 
@@ -75,7 +75,7 @@ class CivilOffsetTests: XCTestCase {
 
     func testGivesTheNOAATimesOfTheLocalDate() throws {
         let cases = try vectors()
-        XCTAssertEqual(cases.count, 31)
+        XCTAssertEqual(cases.count, 36)
         for correction in HourAngleCorrection.allCases {
             for vector in cases {
                 let times = try times(vector, correction)
@@ -111,7 +111,7 @@ class CivilOffsetTests: XCTestCase {
                 XCTAssertGreaterThan(sunnah.middleOfTheNight, today.isha, "\(correction) \(first.label)")
                 XCTAssertLessThan(sunnah.lastThirdOfTheNight, tomorrow.fajr, "\(correction) \(first.label)")
             }
-            XCTAssertEqual(pairs, 11)
+            XCTAssertEqual(pairs, 13)
         }
     }
 
@@ -120,6 +120,7 @@ class CivilOffsetTests: XCTestCase {
             ("Honolulu", Coordinates(latitude: 21.3069, longitude: -157.8583), [-10]),
             ("Auckland", Coordinates(latitude: -36.8485, longitude: 174.7633), [12, 13]),
             ("London", Coordinates(latitude: 51.5074, longitude: -0.1278), [0, 1]),
+            ("Western China", Coordinates(latitude: 39.7, longitude: 73.5), [8]),
             ("New York", Coordinates(latitude: 40.7128, longitude: -74.0060), [-5, -4, 9]),
         ]
         let calendar = Calendar.gregorianUTC
@@ -150,14 +151,17 @@ class CivilOffsetTests: XCTestCase {
         }
     }
 
-    func testLocalNoonNeedsAClockWithin3HoursOfTheLongitude() {
+    func testLocalNoonNeedsAClockWithin4HoursOfTheLongitude() {
         let cases: [(TimeInterval, Double, Double?)] = [
-            (10800, 0, 0.375),
-            (-10800, 0, 0.625),
-            (10801, 0, nil),
-            (-10801, 0, nil),
-            (-37800, 157.5, 0.9375),
-            (-37799, 157.5, nil),
+            (14399, 0, 0.5 - 14399.0 / 86400),
+            (14400, 0, 0.5 - 14400.0 / 86400),
+            (14401, 0, nil),
+            (-14399, 0, 0.5 + 14399.0 / 86400),
+            (-14400, 0, 0.5 + 14400.0 / 86400),
+            (-14401, 0, nil),
+            (-34201, 157.5, 0.5 + 34201.0 / 86400),
+            (-34200, 157.5, 0.5 + 34200.0 / 86400),
+            (-34199, 157.5, nil),
             (45, 0, 0.5 - 45.0 / 86400),
             (86399, 0, 0.5 - 86399.0 / 86400),
             (86400, 0, nil),

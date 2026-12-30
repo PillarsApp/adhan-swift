@@ -55,7 +55,7 @@ public struct CalculationParameters: Codable, Equatable {
     /// or after. It chooses the day only: the times are still UTC instants.
     ///
     /// It has no effect when it differs from the longitude's mean solar time by
-    /// more than 3 hours, measured around the clock, or when it is a day or
+    /// more than 4 hours, measured around the clock, or when it is a day or
     /// more, and never on published times. Nil, the default, chooses the day
     /// from the longitude.
     public var civilOffset: TimeInterval? = nil

@@ -169,11 +169,11 @@ struct Astronomical {
 
     /* Local noon as a fraction of the UTC day of the same date, or nil when
      the offset is unset, is a day or more, or differs from the longitude's
-     mean solar time by more than 3 hours, measured around the clock. */
+     mean solar time by more than 4 hours, measured around the clock. */
     static func civilNoon(civilOffset: TimeInterval?, longitude L: Angle) -> Double? {
         let secondsPerDay = 86400.0
         let secondsPerDegree = 240.0
-        let maximumClockDifference = 3 * 3600.0
+        let maximumClockDifference = 4 * 3600.0
         guard let civilOffset, abs(civilOffset) < secondsPerDay else {
             return nil
         }
